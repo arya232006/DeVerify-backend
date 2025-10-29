@@ -1,0 +1,246 @@
+import asyncio
+import importlib
+import json
+import os
+import re
+import argparse
+from urllib.parse import urljoin, urlparse
+
+renderer = importlib.import_module('app.renderer')
+scraper = importlib.import_module('app.scraper')
+github = importlib.import_module('app.github')
+llm = importlib.import_module('app.llm')
+timeline = importlib.import_module('app.timeline')
+
+
+async def run(start_url: str, mode: str = 'full', limit_projects: int = 20):
+    """Run discovery or full evaluation for a given hackathon URL.
+
+    Args:
+      start_url: main hackathon page or gallery URL.
+      mode: 'discovery' to only list repos, 'full' to fetch README/commits and evaluate.
+      limit_projects: max number of project pages to process.
+    """
+    # decide gallery URL heuristically
+    gallery = start_url
+    if '/project-gallery' not in urlparse(start_url).path:
+        gallery = urljoin(start_url, '/project-gallery')
+
+    print('Start URL:', start_url)
+    print('Gallery (used):', gallery)
+
+    # extract project pages from gallery
+    anchors = await renderer.render_extract_links(gallery, auto_scroll=True, max_scrolls=8)
+    projects = [a for a in anchors if '/software/' in a or '/projects/' in a or '/project/' in a]
+    print('Found project pages (gallery):', len(projects))
+
+    # If gallery path didn't yield projects (some sites like Devfolio don't use /project-gallery),
+    # try discovering project links directly from the start URL using heuristics.
+    if not projects:
+        print('No projects found via /project-gallery — trying heuristics on the start page...')
+        try:
+            anchors_main = await renderer.render_extract_links(start_url, auto_scroll=True, max_scrolls=6)
+        except Exception:
+            anchors_main = []
+
+        # Match anchors by common project path fragments or anchor text keywords
+        path_keywords = ['/project', '/projects', '/submission', '/work', '/entry', '/idea', '/showcase']
+        text_keywords = ['project', 'submission', 'entry', 'team', 'showcase', 'work', 'idea']
+
+        found = []
+        for a in anchors_main:
+            low = a.lower()
+            if any(k in low for k in path_keywords):
+                found.append(a)
+                continue
+        # also check anchor text by rendering the page HTML and searching for link texts
+        try:
+            main_html = await renderer.render_fetch_html(start_url)
+        except Exception:
+            main_html = ''
+
+        if main_html:
+            # look for <a ...>...</a> and extract hrefs where inner text matches keywords
+            import re as _re
+            for m in _re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)<\/a>', main_html, _re.I|_re.S):
+                href, inner = m
+                inner_text = _re.sub(r'<[^>]+>', '', inner or '').strip().lower()
+                if any(t in inner_text for t in text_keywords):
+                    found.append(href)
+
+        # normalize and dedupe
+        seen = set()
+        projects = []
+        for u in found:
+            if not u:
+                continue
+            if u.startswith('/'):
+                u = urljoin(start_url, u)
+            if u in seen:
+                continue
+            seen.add(u)
+            projects.append(u)
+
+        print('Found project pages (heuristic):', len(projects))
+
+        # If the heuristic found a projects listing (e.g. '/projects'), expand it by
+        # rendering the listing page and extracting individual project links like
+        # '/projects/<slug>' which typically point to project detail pages.
+        listing_pages = [u for u in projects if urlparse(u).path.rstrip('/') == '/projects' or urlparse(u).path.rstrip('/') == '/projects/overview']
+        if listing_pages:
+            detailed = []
+            for lp in listing_pages:
+                try:
+                    listing_html = await renderer.render_fetch_html(lp, click_texts=['Load more','See more','Projects'])
+                except Exception:
+                    listing_html = ''
+                if not listing_html:
+                    try:
+                        anchors_lp = await renderer.render_extract_links(lp, auto_scroll=True, max_scrolls=6)
+                    except Exception:
+                        anchors_lp = []
+                else:
+                    anchors_lp = []
+                    import re as _re
+                    for m in _re.findall(r'href=["\']([^"\']+)["\']', listing_html, _re.I):
+                        anchors_lp.append(m)
+
+                # collect project detail URLs from anchors_lp
+                for a in anchors_lp:
+                    if not a:
+                        continue
+                    low = a.lower()
+                    # target pattern: /projects/<slug>
+                    import re as _re2
+                    m = _re2.search(r'/projects/([a-z0-9\-_%]+)', a, _re2.I)
+                    if m:
+                        if a.startswith('/'):
+                            a = urljoin(lp, a)
+                        detailed.append(a)
+
+            # prefer detailed pages if found, otherwise keep previous projects
+            if detailed:
+                # dedupe and remove any platform-owned GitHub links later when extracting repos
+                seen = set()
+                projects = []
+                for u in detailed:
+                    if u in seen:
+                        continue
+                    seen.add(u)
+                    projects.append(u)
+                print('Expanded projects from listing, found detail pages:', len(projects))
+
+        # If the heuristics returned a single generic listing (like /projects), try rendering that
+        # listing and extract individual project links (e.g., /projects/<slug>)
+        listing_like = [p for p in projects if p.rstrip('/').endswith('/projects') or '/projects?' in p]
+        if listing_like:
+            listing = listing_like[0]
+            print('Detected projects listing:', listing, '— rendering to find individual project pages')
+            try:
+                anchors_list = await renderer.render_extract_links(listing, auto_scroll=True, max_scrolls=8)
+            except Exception:
+                anchors_list = []
+
+            deep_projects = [a for a in anchors_list if '/projects/' in a and not a.rstrip('/').endswith('/projects')]
+            # fallback: look for /projects/<slug> or /project/<slug>
+            deep_projects += [a for a in anchors_list if '/project/' in a and not a.rstrip('/').endswith('/project')]
+
+            # make absolute and dedupe
+            new_seen = set(projects)
+            for u in deep_projects:
+                if u.startswith('/'):
+                    u = urljoin(listing, u)
+                if u in new_seen:
+                    continue
+                new_seen.add(u)
+                projects.append(u)
+
+            print('Found project pages from listing:', len(deep_projects))
+
+    projects = projects[:limit_projects]
+
+    dates = await timeline.extract_hackathon_dates(start_url)
+    cutoff = dates.get('start_date')
+    print('Cutoff (start_date):', cutoff)
+
+    groq_key = os.getenv('GROQ_API_KEY') or os.getenv('EVAL_API_KEY')
+    groq_model = os.getenv('EVAL_MODEL') or 'llama-3.1-8b-instant'
+
+    if mode == 'discovery':
+        # simple discovery-only: list repo URLs per project
+        all_repos = []
+        for p in projects:
+            try:
+                anchors = await asyncio.wait_for(renderer.render_extract_links(p, auto_scroll=False), timeout=14)
+            except Exception:
+                anchors = []
+            gh_urls = [a for a in anchors if 'github.com' in a]
+            if not gh_urls:
+                try:
+                    html = await asyncio.wait_for(renderer.render_fetch_html(p, click_texts=['Repository','GitHub','Source','Code']), timeout=18)
+                except Exception:
+                    html = ''
+                if html:
+                    gh_urls += re.findall(r'https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', html)
+            for u in gh_urls:
+                parsed = github.parse_repo_from_url(u)
+                if parsed:
+                    owner, repo = parsed
+                    all_repos.append({'owner': owner, 'repo': repo, 'url': u, 'source_project': p})
+        print(json.dumps(all_repos, indent=2))
+        return
+
+    # full mode: fetch README, check commits, and call LLM
+    out = []
+    for p in projects:
+        try:
+            anchors = await asyncio.wait_for(renderer.render_extract_links(p, auto_scroll=False), timeout=14)
+        except Exception:
+            anchors = []
+        gh_urls = [a for a in anchors if 'github.com' in a]
+        if not gh_urls:
+            try:
+                html = await asyncio.wait_for(renderer.render_fetch_html(p, click_texts=['Repository','GitHub','Source','Code']), timeout=18)
+            except Exception:
+                html = ''
+            if html:
+                gh_urls += re.findall(r'https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', html)
+
+        for repo_url in gh_urls:
+            parsed = github.parse_repo_from_url(repo_url)
+            if not parsed:
+                continue
+            owner, repo = parsed
+            print('Checking', owner, repo)
+            readme = await github.fetch_readme_for_repo(owner, repo)
+            commits = await github.repo_has_commits_before(owner, repo, cutoff or '', max_commits=10)
+            commit_facts = {'count': commits.get('commit_count', 0), 'pre_cutoff_commits': commits.get('pre_cutoff_commits', [])}
+
+            # Call the LLM but catch connectivity or provider errors so a single LLM outage
+            # doesn't abort the whole run. Record the error in the evaluation field.
+            try:
+                if groq_key:
+                    evaluation = await llm.evaluate_readme(readme or '', repo_url, model=f'groq:{groq_model}', api_key=groq_key, timeout=60, commit_facts=commit_facts)
+                else:
+                    evaluation = await llm.evaluate_readme(readme or '', repo_url, timeout=30, commit_facts=commit_facts)
+            except Exception as e:
+                # keep error message concise
+                evaluation = {'error': f'{type(e).__name__}: {str(e)}'}
+
+            out.append({'repo': repo_url, 'readme_length': len(readme or ''), 'commits': commits, 'evaluation': evaluation, 'source_project': p})
+
+    print(json.dumps(out, indent=2))
+
+
+def _cli():
+    p = argparse.ArgumentParser(description='Run discovery or full evaluation for a hackathon/gallery URL')
+    p.add_argument('url', help='Hackathon main URL or project-gallery URL')
+    p.add_argument('--mode', choices=('discovery', 'full'), default='full', help='Run discovery-only or full evaluation')
+    p.add_argument('--max', type=int, default=20, help='Max number of project pages to process')
+    args = p.parse_args()
+    return args
+
+
+if __name__ == '__main__':
+    args = _cli()
+    asyncio.run(run(args.url, mode=args.mode, limit_projects=args.max))
