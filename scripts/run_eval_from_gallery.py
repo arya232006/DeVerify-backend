@@ -13,7 +13,7 @@ llm = importlib.import_module('app.llm')
 timeline = importlib.import_module('app.timeline')
 
 
-async def run(start_url: str, mode: str = 'full', limit_projects: int = 20):
+async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_path: str = None):
     """Run discovery or full evaluation for a given hackathon URL.
 
     Args:
@@ -52,7 +52,6 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20):
             low = a.lower()
             if any(k in low for k in path_keywords):
                 found.append(a)
-                continue
         # also check anchor text by rendering the page HTML and searching for link texts
         try:
             main_html = await renderer.render_fetch_html(start_url)
@@ -207,12 +206,30 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20):
                 gh_urls += re.findall(r'https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', html)
 
         for repo_url in gh_urls:
-            parsed = github.parse_repo_from_url(repo_url)
+            # Normalize/canonicalize repo URL first to avoid /tree or .git variants
+            canonical = github.canonicalize_github_url(repo_url) or repo_url
+            parsed = github.parse_repo_from_url(canonical)
             if not parsed:
                 continue
             owner, repo = parsed
+            # Filter out platform-owned repositories (e.g., the Devfolio org's own repos)
+            # Build a small set of tokens from the start URL host (e.g. 'devfolio', 'devfolioco')
+            try:
+                host = urlparse(start_url).hostname or ''
+            except Exception:
+                host = ''
+            host_tokens = set([t.lower() for t in re.split(r"[.\-]", host) if t])
+            owner_lower = (owner or '').lower()
+            # common platform names to exclude (explicit)
+            platform_blocklist = {'devfolio', 'devfolioco', 'devfolioco-team', 'devfolio-team'}
+            # if owner looks like the platform (contains host tokens or explicit names), skip it
+            if owner_lower in platform_blocklist or any(tok in owner_lower for tok in host_tokens) or any(tok in owner_lower for tok in platform_blocklist):
+                print('Skipping platform repo (likely not a project):', repo_url, 'owner:', owner)
+                continue
             print('Checking', owner, repo)
             readme = await github.fetch_readme_for_repo(owner, repo)
+            # use canonical URL in repo metadata
+            repo_canonical_url = canonical if canonical else f'https://github.com/{owner}/{repo}'
             commits = await github.repo_has_commits_before(owner, repo, cutoff or '', max_commits=10)
             commit_facts = {'count': commits.get('commit_count', 0), 'pre_cutoff_commits': commits.get('pre_cutoff_commits', [])}
 
@@ -227,9 +244,34 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20):
                 # keep error message concise
                 evaluation = {'error': f'{type(e).__name__}: {str(e)}'}
 
-            out.append({'repo': repo_url, 'readme_length': len(readme or ''), 'commits': commits, 'evaluation': evaluation, 'source_project': p})
+            # Fetch repository tree and ask LLM to evaluate folder organization
+            try:
+                repo_tree = await github.fetch_repo_tree(owner, repo)
+            except Exception as e:
+                repo_tree = {'tree': [], 'error': str(e)}
 
-    print(json.dumps(out, indent=2))
+            try:
+                if groq_key:
+                    struct_eval = await llm.evaluate_structure(repo_tree.get('tree', []), repo_url, model=f'groq:{groq_model}', api_key=groq_key, timeout=60)
+                else:
+                    struct_eval = await llm.evaluate_structure(repo_tree.get('tree', []), repo_url, timeout=30)
+            except Exception as e:
+                struct_eval = {'error': f'{type(e).__name__}: {str(e)}'}
+
+            out.append({'repo': repo_canonical_url, 'raw_repo_url': repo_url, 'readme_length': len(readme or ''), 'commits': commits, 'evaluation': evaluation, 'structure_evaluation': struct_eval, 'repo_tree_meta': {'count': len(repo_tree.get('tree', [])), 'error': repo_tree.get('error')}, 'source_project': p})
+
+    # output results: either write to file or print to stdout
+    payload = json.dumps(out, indent=2)
+    if out_path:
+        try:
+            with open(out_path, 'w', encoding='utf-8') as f:
+                f.write(payload)
+            print(f'Wrote results to {out_path}')
+        except Exception as e:
+            print('Failed to write out file:', e)
+            print(payload)
+    else:
+        print(payload)
 
 
 def _cli():
@@ -237,10 +279,11 @@ def _cli():
     p.add_argument('url', help='Hackathon main URL or project-gallery URL')
     p.add_argument('--mode', choices=('discovery', 'full'), default='full', help='Run discovery-only or full evaluation')
     p.add_argument('--max', type=int, default=20, help='Max number of project pages to process')
+    p.add_argument('--out', type=str, default=None, help='Optional output file to write JSON results to')
     args = p.parse_args()
     return args
 
 
 if __name__ == '__main__':
     args = _cli()
-    asyncio.run(run(args.url, mode=args.mode, limit_projects=args.max))
+    asyncio.run(run(args.url, mode=args.mode, limit_projects=args.max, out_path=args.out))

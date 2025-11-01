@@ -478,3 +478,176 @@ async def extract_repos_from_text(page_text: str, model: Optional[str] = None, a
 
 __all__.append("extract_repos_from_text")
 
+
+async def evaluate_structure(tree_listing: list, repo_url: str, model: Optional[str] = None, api_key: Optional[str] = None, timeout: float = 20.0) -> Dict:
+    """Evaluate repository folder structure using the configured LLM provider.
+
+    Args:
+      tree_listing: list of dicts or paths describing files and folders in the repo.
+      repo_url: repository URL for context.
+      model: optional model override; prefer Groq when EVAL_PROVIDER=groq or EVAL_API_URL present.
+      api_key: optional API key for provider.
+      timeout: request timeout in seconds.
+
+    Returns a dict parsed from the model's JSON response or {'raw': ...} / {'error': ...}.
+    The expected JSON schema returned by the model is a single object with fields:
+      - label: "good" | "in-between" | "bad"
+      - score: integer 1-10
+      - top_level_dirs: list of strings
+      - src_present: bool
+      - tests_present: bool
+      - docs_present: bool
+      - ci_present: bool
+      - monorepo_like: bool
+      - suggestions: list of strings
+      - summary: short string
+    """
+
+    # Build a compact textual summary of the tree to include in the prompt.
+    paths = []
+    try:
+        # Accept list of dicts with 'path' or list of strings
+        for e in (tree_listing or [])[:2000]:
+            if isinstance(e, dict):
+                p = e.get('path')
+            else:
+                p = str(e)
+            if p:
+                paths.append(p)
+    except Exception:
+        paths = [str(x) for x in (tree_listing or [])[:2000]]
+
+    # derive top-level dirs
+    top_levels = set()
+    for p in paths:
+        first = p.split('/', 1)[0]
+        top_levels.add(first)
+    top_levels_list = sorted([t for t in top_levels if t])
+
+    # Compose prompt
+    prompt = (
+        f"You are a code organization auditor. Given the repository URL {repo_url} and the following list of file and folder paths, evaluate the repository's folder structure and organization.\n"
+        "Return a single JSON object ONLY (no extra text) with these fields: label ('good'|'in-between'|'bad'), score (1-10), top_level_dirs (array of strings), src_present (true/false), tests_present (true/false), docs_present (true/false), ci_present (true/false), monorepo_like (true/false), suggestions (array of short strings), summary (1 sentence).\n\n"
+        "Paths (first 200):\n"
+    )
+
+    prompt += "\n".join(paths[:200]) + "\n\n"
+    prompt += "Top-level directories detected: " + ", ".join(top_levels_list[:50]) + "\n\n"
+    prompt += (
+        "Guidance: Consider common patterns: presence of a 'src' or similarly named source directory, 'tests' or 'spec' folder, 'docs' or 'documentation', CI configs under '.github/workflows' or '.gitlab-ci.yml', language-specific manifests (package.json, setup.py, pyproject.toml), and Dockerfile.\n"
+        "Be conservative and factual: only mark a boolean true if the path list clearly shows such a directory or file. Return ONLY the JSON object."
+    )
+
+    # Decide backend similarly to evaluate_readme: prefer Groq if EVAL_PROVIDER=groq or EVAL_API_URL present and EVAL_API_KEY provided.
+    eval_provider = os.getenv("EVAL_PROVIDER")
+    eval_api_url = os.getenv("EVAL_API_URL")
+    eval_api_key = os.getenv("EVAL_API_KEY")
+    groq_key = api_key or eval_api_key
+
+    use_groq = False
+    if model and isinstance(model, str) and model.startswith("groq:"):
+        use_groq = True
+    elif eval_provider and eval_provider.lower() == "groq":
+        use_groq = True
+    elif eval_api_url and groq_key:
+        # if an eval URL is present and key is set, assume groq-compatible
+        use_groq = True
+
+    # Minimal Groq/OpenAI-compatible call (reuse pattern from evaluate_readme)
+    async def _call_groq_simple() -> Dict | str:
+        url = eval_api_url or "https://api.groq.ai/v1/inference"
+        key = groq_key
+        if not url:
+            return {"error": "EVAL_API_URL missing for Groq provider"}
+        if not key:
+            return {"error": "EVAL_API_KEY missing for Groq provider"}
+
+        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        is_openai_compat = "/openai/" in url or "/chat/completions" in url or url.endswith("/v1/chat/completions")
+        if is_openai_compat:
+            model_id = os.getenv("EVAL_MODEL") or "llama-3.1-8b-instant"
+            payload = {"model": model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1, "max_tokens": 400}
+        else:
+            payload = {"input": prompt}
+
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post(url, headers=headers, json=payload)
+            try:
+                data = resp.json()
+            except Exception:
+                return {"raw": resp.text}
+
+            # Try to extract text similar to evaluate_readme
+            if isinstance(data, dict):
+                try:
+                    if "choices" in data and isinstance(data["choices"], list) and data["choices"]:
+                        first = data["choices"][0]
+                        if isinstance(first, dict) and "message" in first and "content" in first["message"]:
+                            return first["message"]["content"]
+                        if isinstance(first, dict) and "text" in first:
+                            return first["text"]
+                except Exception:
+                    pass
+                # outputs/output
+                if "outputs" in data and isinstance(data["outputs"], list) and data["outputs"]:
+                    first = data["outputs"][0]
+                    if isinstance(first, dict):
+                        for k in ("content", "text", "generated_text", "result"):
+                            if k in first:
+                                return first[k]
+                        return json.dumps(first)
+                if "output" in data:
+                    out = data["output"]
+                    if isinstance(out, str):
+                        return out
+                    try:
+                        return json.dumps(out)
+                    except Exception:
+                        return {"raw": str(out)}
+                for k in ("text", "generated_text", "result"):
+                    if k in data:
+                        return data[k]
+                return json.dumps(data)
+            if isinstance(data, list) and data:
+                first = data[0]
+                if isinstance(first, dict) and "text" in first:
+                    return first["text"]
+                if isinstance(first, str):
+                    return first
+            return json.dumps(data)
+
+    async def _call_fallback_http() -> Dict | str:
+        # If no groq/provider detected, try a basic HTTP call to EVAL_API_URL if present
+        if eval_api_url and groq_key:
+            return await _call_groq_simple()
+        return {"error": "No supported LLM provider configured (set EVAL_API_URL/EVAL_API_KEY or EVAL_PROVIDER)"}
+
+    try:
+        if use_groq:
+            content = await asyncio.wait_for(_call_groq_simple(), timeout=timeout)
+        else:
+            content = await asyncio.wait_for(_call_fallback_http(), timeout=timeout)
+    except asyncio.TimeoutError:
+        return {"error": f"LLM request timed out after {timeout} seconds"}
+
+    # Normalize response
+    if isinstance(content, dict):
+        return content
+    if isinstance(content, str):
+        start = content.find('{')
+        end = content.rfind('}')
+        if start != -1 and end != -1 and end > start:
+            try:
+                return json.loads(content[start:end+1])
+            except Exception:
+                pass
+        try:
+            return json.loads(content)
+        except Exception:
+            return {"raw": content}
+
+    return {"raw": content}
+
+
+__all__.append("evaluate_structure")
+

@@ -1,0 +1,379 @@
+[
+  {
+    "repo": "https://github.com/skyXscraper/BruteForce/tree/main",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 1,
+      "pre_cutoff_commits": [
+        {
+          "sha": "c6d1e934146254e984b63a279e9352eb509ec4e9",
+          "commit_date": "2025-10-28T12:09:37Z",
+          "author": "skyXscraper"
+        }
+      ],
+      "repo_created_at": "2025-10-28T12:03:48Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "bad",
+      "score": 2,
+      "installation_present": false,
+      "secrets_found": false,
+      "tech_stack": [],
+      "usage_instructions_present": false,
+      "demo_link": null,
+      "summary": "README lacks essential information and instructions.",
+      "strengths": [],
+      "weaknesses": [
+        "Lack of installation instructions",
+        "No usage or run instructions",
+        "No clear information about the project"
+      ],
+      "suggestions": [
+        "Add clear installation instructions",
+        "Include usage or run instructions",
+        "Provide more information about the project"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/trynthing-45b6"
+  },
+  {
+    "repo": "https://github.com/vrishab2112/Bruteforce",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 2,
+      "pre_cutoff_commits": [
+        {
+          "sha": "bef904ab69a6a6f3cbe745593167999f43d3bb75",
+          "commit_date": "2025-10-28T12:26:10Z",
+          "author": "vrishab2112"
+        },
+        {
+          "sha": "683650c97ccb7a8e6d6b61db91642152a3c7cde2",
+          "commit_date": "2025-10-28T12:20:57Z",
+          "author": "vrishab2112"
+        }
+      ],
+      "repo_created_at": "2025-10-28T12:19:47Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information but lacks clarity and detail.",
+      "strengths": [
+        "Installation instructions are clear.",
+        "Usage instructions are present."
+      ],
+      "weaknesses": [
+        "README lacks a clear summary of the project.",
+        "No notable strengths beyond installation and usage instructions."
+      ],
+      "suggestions": [
+        "Add a clear project summary.",
+        "Provide more context and detail about the project."
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/smart-devices-using-edge-ai-46f7"
+  },
+  {
+    "repo": "https://github.com/Priya675-darshini/SmartShield.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": false,
+      "commit_count": 0,
+      "pre_cutoff_commits": [],
+      "repo_created_at": null,
+      "error": "repo lookup failed: 404"
+    },
+    "evaluation": {
+      "label": "bad",
+      "score": 2,
+      "installation_present": false,
+      "secrets_found": false,
+      "tech_stack": [],
+      "usage_instructions_present": false,
+      "demo_link": null,
+      "summary": "README lacks essential information and clarity.",
+      "strengths": [],
+      "weaknesses": [
+        "Lack of installation instructions",
+        "No usage or run instructions",
+        "README is empty"
+      ],
+      "suggestions": [
+        "Add clear installation instructions",
+        "Include usage or run instructions",
+        "Provide a detailed README with project information"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/smartshield-af87"
+  },
+  {
+    "repo": "https://github.com/arpit2705/BRUTE",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 8,
+      "pre_cutoff_commits": [
+        {
+          "sha": "36dc4a7c456577ecf7b94f922f6745aba03cc943",
+          "commit_date": "2025-10-28T11:50:25Z",
+          "author": "arpit2705"
+        },
+        {
+          "sha": "5f04092d32d719e395c739a50611ab008c07d29a",
+          "commit_date": "2025-10-28T05:15:33Z",
+          "author": null
+        },
+        {
+          "sha": "ef1f87ab100467ef1eee91bfa236c8898d8c915b",
+          "commit_date": "2025-10-28T03:27:32Z",
+          "author": null
+        },
+        {
+          "sha": "37fc9737f2b04984b390205918ee2ecf7491d9cd",
+          "commit_date": "2025-10-27T21:09:59Z",
+          "author": null
+        },
+        {
+          "sha": "8ffe48a6d95c35c786df20db1f21c5d3b5959a3f",
+          "commit_date": "2025-10-27T17:35:59Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "0d9dff44f45c1abd15b2cac05d0583129a45e6bf",
+          "commit_date": "2025-10-27T10:57:36Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "f2e9d87912b64697c9081b9ae232b3f5cc906a18",
+          "commit_date": "2025-10-26T13:22:21Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "06d2cedf664030fbfc437384bb7c05777e70a8e1",
+          "commit_date": "2025-10-26T13:17:38Z",
+          "author": "vaibhavmahiwal"
+        }
+      ],
+      "repo_created_at": "2025-10-28T11:49:05Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Clear installation instructions",
+        "Mention of Python as the primary technology"
+      ],
+      "weaknesses": [
+        "Lack of summary and detailed usage instructions",
+        "No clear demo link or live deployment information"
+      ],
+      "suggestions": [
+        "Add a brief summary of the project's purpose and goals",
+        "Provide more detailed usage instructions and examples",
+        "Consider adding a live demo or deployment link"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/medverify-4b74"
+  },
+  {
+    "repo": "https://github.com/devalgupta404/Noteflow.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": false,
+      "commit_count": 0,
+      "pre_cutoff_commits": [],
+      "repo_created_at": null,
+      "error": "repo lookup failed: 404"
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "SQLite"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Clear installation instructions",
+        "Mention of technologies used"
+      ],
+      "weaknesses": [
+        "Lack of summary",
+        "No clear usage instructions",
+        "No demo link"
+      ],
+      "suggestions": [
+        "Add a brief summary of the project",
+        "Provide more detailed usage instructions",
+        "Consider adding a demo link or a live deployment"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/noteflow-1ba3"
+  },
+  {
+    "repo": "https://github.com/Ananya-R2004/E-Gram-Panchayat",
+    "readme_length": 1068,
+    "commits": {
+      "exists": true,
+      "commit_count": 5,
+      "pre_cutoff_commits": [
+        {
+          "sha": "08e6e97479d49ad0fc233560ec3f769d0242f8f5",
+          "commit_date": "2025-09-04T18:34:02Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "335cd271cd053023a4b5da5df4bb1d6afe99dfd9",
+          "commit_date": "2025-09-04T18:24:52Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "005e9c310f1f4d56fd7dffacef2bb8e03d2b488c",
+          "commit_date": "2025-09-04T18:21:39Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "3402a56591edb55807df7e5d5ba043d047ba7729",
+          "commit_date": "2025-09-04T18:18:46Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "b870249647850a4aa181eef0ec31d06987166ef8",
+          "commit_date": "2025-09-04T18:07:46Z",
+          "author": "Ananya-R2004"
+        }
+      ],
+      "repo_created_at": "2025-09-04T17:53:56Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "git",
+        "bash"
+      ],
+      "usage_instructions_present": false,
+      "demo_link": null,
+      "summary": "README provides basic setup instructions but lacks usage and demo information.",
+      "strengths": [
+        "clear installation instructions",
+        "branch strategy is well-defined"
+      ],
+      "weaknesses": [
+        "no usage instructions",
+        "no demo link"
+      ],
+      "suggestions": [
+        "add usage instructions",
+        "consider adding a demo link or a live deployment"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/digital-divide-egram-panchayat-2bf4"
+  },
+  {
+    "repo": "https://github.com/KeerthiYarashi/AI-IN-AGRI.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": false,
+      "commit_count": 0,
+      "pre_cutoff_commits": [],
+      "repo_created_at": null,
+      "error": "repo lookup failed: 404"
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python",
+        "TensorFlow",
+        "Keras"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, including installation and usage instructions, but lacks a clear summary and demo link.",
+      "strengths": [
+        "Clear installation instructions",
+        "Usage instructions are present"
+      ],
+      "weaknesses": [
+        "Lack of summary",
+        "No demo link provided"
+      ],
+      "suggestions": [
+        "Add a brief summary of the project",
+        "Include a demo link or a description of how to access a live demo"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/ai-agri-assistant-e208"
+  },
+  {
+    "repo": "https://github.com/Harshprogate/roomlink.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": false,
+      "commit_count": 0,
+      "pre_cutoff_commits": [],
+      "repo_created_at": null,
+      "error": "repo lookup failed: 404"
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python",
+        "Flask"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Clear installation instructions",
+        "Mention of technologies used"
+      ],
+      "weaknesses": [
+        "Lack of summary",
+        "No live demo or deployment link",
+        "No detailed usage instructions"
+      ],
+      "suggestions": [
+        "Add a brief summary of the project",
+        "Include a live demo or deployment link",
+        "Provide more detailed usage instructions"
+      ]
+    },
+    "source_project": "https://devfolio.co/projects/roomlink-6d07"
+  }
+]

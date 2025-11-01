@@ -1,0 +1,668 @@
+[
+  {
+    "repo": "https://github.com/skyXscraper/BruteForce",
+    "raw_repo_url": "https://github.com/skyXscraper/BruteForce/tree/main",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 1,
+      "pre_cutoff_commits": [
+        {
+          "sha": "c6d1e934146254e984b63a279e9352eb509ec4e9",
+          "commit_date": "2025-10-28T12:09:37Z",
+          "author": "skyXscraper"
+        }
+      ],
+      "repo_created_at": "2025-10-28T12:03:48Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "bad",
+      "score": 2,
+      "installation_present": false,
+      "secrets_found": false,
+      "tech_stack": [],
+      "usage_instructions_present": false,
+      "demo_link": null,
+      "summary": "README lacks essential information and instructions.",
+      "strengths": [],
+      "weaknesses": [
+        "Lack of installation instructions",
+        "No usage or run instructions",
+        "No clear information about the project"
+      ],
+      "suggestions": [
+        "Add clear installation instructions",
+        "Include usage or run instructions",
+        "Provide more information about the project"
+      ]
+    },
+    "structure_evaluation": {
+      "label": "bad",
+      "score": 2,
+      "top_level_dirs": [
+        "overlays",
+        "try"
+      ],
+      "src_present": false,
+      "tests_present": false,
+      "docs_present": false,
+      "ci_present": false,
+      "monorepo_like": false,
+      "suggestions": [
+        "Consider adding a 'src' or 'source' directory for source code.",
+        "Add a 'tests' or 'spec' folder for unit tests.",
+        "Create a 'docs' or 'documentation' directory for project documentation.",
+        "Set up CI configs under '.github/workflows' or '.gitlab-ci.yml'."
+      ],
+      "summary": "The repository lacks a clear source code directory, tests, and documentation, making it difficult to understand and maintain."
+    },
+    "repo_tree_meta": {
+      "count": 7,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/trynthing-45b6"
+  },
+  {
+    "repo": "https://github.com/vrishab2112/Bruteforce",
+    "raw_repo_url": "https://github.com/vrishab2112/Bruteforce",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 2,
+      "pre_cutoff_commits": [
+        {
+          "sha": "bef904ab69a6a6f3cbe745593167999f43d3bb75",
+          "commit_date": "2025-10-28T12:26:10Z",
+          "author": "vrishab2112"
+        },
+        {
+          "sha": "683650c97ccb7a8e6d6b61db91642152a3c7cde2",
+          "commit_date": "2025-10-28T12:20:57Z",
+          "author": "vrishab2112"
+        }
+      ],
+      "repo_created_at": "2025-10-28T12:19:47Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information but lacks clarity and detail.",
+      "strengths": [
+        "Installation instructions are clear.",
+        "Usage instructions are present."
+      ],
+      "weaknesses": [
+        "README lacks a clear summary of the project.",
+        "No notable technologies are mentioned beyond Python."
+      ],
+      "suggestions": [
+        "Add a project summary and description.",
+        "Mention other technologies used in the project.",
+        "Consider adding a demo or example usage section."
+      ]
+    },
+    "structure_evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "top_level_dirs": [
+        "Bruteforce.json",
+        "dataprocessing_part1.py",
+        "dataprocessing_part2.py",
+        "infer_gemma_270m.py",
+        "out.json",
+        "strip_images_from_out_json.py",
+        "train_gemma_270m.py",
+        "training.ipynb"
+      ],
+      "src_present": false,
+      "tests_present": false,
+      "docs_present": false,
+      "ci_present": false,
+      "monorepo_like": false,
+      "suggestions": [
+        "Consider creating a 'src' directory for source code",
+        "Consider creating a 'tests' directory for unit tests",
+        "Consider creating a 'docs' directory for documentation",
+        "Consider adding CI configurations",
+        "Consider adding a language-specific manifest"
+      ],
+      "summary": "The repository has a mix of source code and scripts, but lacks a clear structure and organization."
+    },
+    "repo_tree_meta": {
+      "count": 8,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/smart-devices-using-edge-ai-46f7"
+  },
+  {
+    "repo": "https://github.com/Priya675-darshini/SmartShield",
+    "raw_repo_url": "https://github.com/Priya675-darshini/SmartShield.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": false,
+      "commit_count": 0,
+      "pre_cutoff_commits": [],
+      "repo_created_at": null,
+      "error": "repo lookup failed: 404"
+    },
+    "evaluation": {
+      "label": "bad",
+      "score": 2,
+      "installation_present": false,
+      "secrets_found": false,
+      "tech_stack": [],
+      "usage_instructions_present": false,
+      "demo_link": null,
+      "summary": "README lacks essential information and instructions.",
+      "strengths": [],
+      "weaknesses": [
+        "Lack of installation instructions",
+        "No usage or run instructions",
+        "README is empty"
+      ],
+      "suggestions": [
+        "Add clear installation steps",
+        "Include usage or run instructions",
+        "Provide a brief overview of the project"
+      ]
+    },
+    "structure_evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "top_level_dirs": [
+        "src",
+        "tests",
+        "docs",
+        "images",
+        "models",
+        "utils",
+        "data",
+        "requirements",
+        "SmartShield",
+        "SmartShield-UI",
+        "SmartShield-ML",
+        "SmartShield-Web"
+      ],
+      "src_present": true,
+      "tests_present": true,
+      "docs_present": true,
+      "ci_present": false,
+      "monorepo_like": true,
+      "suggestions": [
+        "Consider using a single 'src' directory for all source code",
+        "Use a consistent naming convention for top-level directories",
+        "Add CI configurations to automate testing and deployment"
+      ],
+      "summary": "The repository has a decent structure, but could benefit from simplification and automation."
+    },
+    "repo_tree_meta": {
+      "count": 0,
+      "error": "repo lookup failed: 404"
+    },
+    "source_project": "https://devfolio.co/projects/smartshield-af87"
+  },
+  {
+    "repo": "https://github.com/arpit2705/BRUTE",
+    "raw_repo_url": "https://github.com/arpit2705/BRUTE",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 8,
+      "pre_cutoff_commits": [
+        {
+          "sha": "36dc4a7c456577ecf7b94f922f6745aba03cc943",
+          "commit_date": "2025-10-28T11:50:25Z",
+          "author": "arpit2705"
+        },
+        {
+          "sha": "5f04092d32d719e395c739a50611ab008c07d29a",
+          "commit_date": "2025-10-28T05:15:33Z",
+          "author": null
+        },
+        {
+          "sha": "ef1f87ab100467ef1eee91bfa236c8898d8c915b",
+          "commit_date": "2025-10-28T03:27:32Z",
+          "author": null
+        },
+        {
+          "sha": "37fc9737f2b04984b390205918ee2ecf7491d9cd",
+          "commit_date": "2025-10-27T21:09:59Z",
+          "author": null
+        },
+        {
+          "sha": "8ffe48a6d95c35c786df20db1f21c5d3b5959a3f",
+          "commit_date": "2025-10-27T17:35:59Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "0d9dff44f45c1abd15b2cac05d0583129a45e6bf",
+          "commit_date": "2025-10-27T10:57:36Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "f2e9d87912b64697c9081b9ae232b3f5cc906a18",
+          "commit_date": "2025-10-26T13:22:21Z",
+          "author": "vaibhavmahiwal"
+        },
+        {
+          "sha": "06d2cedf664030fbfc437384bb7c05777e70a8e1",
+          "commit_date": "2025-10-26T13:17:38Z",
+          "author": "vaibhavmahiwal"
+        }
+      ],
+      "repo_created_at": "2025-10-28T11:49:05Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Installation instructions are clear",
+        "Project uses Python"
+      ],
+      "weaknesses": [
+        "Lack of summary and detailed usage instructions",
+        "No live demo or deployment information"
+      ],
+      "suggestions": [
+        "Add a clear summary of the project",
+        "Provide detailed usage instructions",
+        "Consider adding a live demo or deployment link"
+      ]
+    },
+    "structure_evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "top_level_dirs": [
+        "backend",
+        "frontend"
+      ],
+      "src_present": true,
+      "tests_present": true,
+      "docs_present": false,
+      "ci_present": false,
+      "monorepo_like": false,
+      "suggestions": [
+        "Consider adding a 'docs' or 'documentation' directory for documentation files.",
+        "Consider adding CI configurations under '.github/workflows' or '.gitlab-ci.yml'.",
+        "Consider adding a 'src' directory at the top level for source code."
+      ],
+      "summary": "The repository has a decent structure, but lacks documentation and CI configurations."
+    },
+    "repo_tree_meta": {
+      "count": 38,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/medverify-4b74"
+  },
+  {
+    "repo": "https://github.com/devalgupta404/Noteflow",
+    "raw_repo_url": "https://github.com/devalgupta404/Noteflow.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 10,
+      "pre_cutoff_commits": [
+        {
+          "sha": "89af397f312e9173a6f93d71485959e375728c9a",
+          "commit_date": "2025-10-28T10:37:22Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "71b82bc93b55d20468071d3a5dfb881633a6ef47",
+          "commit_date": "2025-10-28T10:31:46Z",
+          "author": "vanishajr"
+        },
+        {
+          "sha": "a4ad461f14f25171331b8494b87674a4dab55f6b",
+          "commit_date": "2025-10-28T10:15:49Z",
+          "author": "pragatii9"
+        },
+        {
+          "sha": "2a0f521e525608faaef9352b54de9e5abcc751e2",
+          "commit_date": "2025-10-28T10:02:06Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "2cc86426a270dac87a0ae35eece32cd16c4f3692",
+          "commit_date": "2025-10-28T09:03:22Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "015c52165c818b27d5fbdcd69105acdc6e0979d7",
+          "commit_date": "2025-10-28T07:36:15Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "db601d6a0068de4ed1f47420fad1853d7a3eb8d0",
+          "commit_date": "2025-10-28T06:26:33Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "2a3b844fa5f7919f6f16b7592740055528f5c337",
+          "commit_date": "2025-10-28T06:23:31Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "9773572a092aae98dd1df265d2e52ba0f90f09c3",
+          "commit_date": "2025-10-28T06:12:53Z",
+          "author": "devalgupta404"
+        },
+        {
+          "sha": "17c5e0488c977f1f878f4352b8fc067f9b23f015",
+          "commit_date": "2025-10-28T06:10:19Z",
+          "author": "devalgupta404"
+        }
+      ],
+      "repo_created_at": "2025-10-28T05:18:20Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Installation instructions are clear",
+        "Project uses Python"
+      ],
+      "weaknesses": [
+        "Lack of summary and detailed usage instructions",
+        "No live demo or deployment information"
+      ],
+      "suggestions": [
+        "Add a clear summary of the project",
+        "Provide detailed usage instructions",
+        "Consider adding a live demo or deployment link"
+      ]
+    },
+    "structure_evaluation": {
+      "label": "good",
+      "score": 8,
+      "top_level_dirs": [
+        "backend",
+        "frontend",
+        ".gitignore",
+        "package.json"
+      ],
+      "src_present": true,
+      "tests_present": false,
+      "docs_present": false,
+      "ci_present": false,
+      "monorepo_like": false,
+      "suggestions": [
+        "Consider adding a 'tests' directory for unit tests and integration tests.",
+        "Add a 'docs' directory for documentation and README files.",
+        "Set up CI/CD pipelines using GitHub Actions or GitLab CI/CD."
+      ],
+      "summary": "The repository has a clear separation of backend and frontend code, but lacks a 'tests' directory and CI/CD setup."
+    },
+    "repo_tree_meta": {
+      "count": 79,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/noteflow-1ba3"
+  },
+  {
+    "repo": "https://github.com/Ananya-R2004/E-Gram-Panchayat",
+    "raw_repo_url": "https://github.com/Ananya-R2004/E-Gram-Panchayat",
+    "readme_length": 1068,
+    "commits": {
+      "exists": true,
+      "commit_count": 5,
+      "pre_cutoff_commits": [
+        {
+          "sha": "08e6e97479d49ad0fc233560ec3f769d0242f8f5",
+          "commit_date": "2025-09-04T18:34:02Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "335cd271cd053023a4b5da5df4bb1d6afe99dfd9",
+          "commit_date": "2025-09-04T18:24:52Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "005e9c310f1f4d56fd7dffacef2bb8e03d2b488c",
+          "commit_date": "2025-09-04T18:21:39Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "3402a56591edb55807df7e5d5ba043d047ba7729",
+          "commit_date": "2025-09-04T18:18:46Z",
+          "author": "Ananya-R2004"
+        },
+        {
+          "sha": "b870249647850a4aa181eef0ec31d06987166ef8",
+          "commit_date": "2025-09-04T18:07:46Z",
+          "author": "Ananya-R2004"
+        }
+      ],
+      "repo_created_at": "2025-09-04T17:53:56Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "good",
+      "score": 8,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "git",
+        "bash"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides clear installation instructions but lacks a live demo.",
+      "strengths": [
+        "clear installation instructions",
+        "well-structured branch strategy"
+      ],
+      "weaknesses": [
+        "no live demo",
+        "no mention of technologies beyond git and bash"
+      ],
+      "suggestions": [
+        "add a live demo or deployment link",
+        "mention specific technologies used in the project"
+      ]
+    },
+    "structure_evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "top_level_dirs": [
+        ".gitignore",
+        "README.md",
+        "client",
+        "database",
+        "modules",
+        "server"
+      ],
+      "src_present": false,
+      "tests_present": false,
+      "docs_present": false,
+      "ci_present": false,
+      "monorepo_like": false,
+      "suggestions": [
+        "Consider adding a 'src' or 'source' directory for source code",
+        "Add a 'tests' or 'spec' folder for unit tests",
+        "Create a 'docs' or 'documentation' directory for documentation",
+        "Set up CI configs under '.github/workflows' or '.gitlab-ci.yml'",
+        "Add language-specific manifests (package.json, setup.py, pyproject.toml)"
+      ],
+      "summary": "The repository has a decent structure, but lacks essential directories for source code, tests, and documentation."
+    },
+    "repo_tree_meta": {
+      "count": 10,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/digital-divide-egram-panchayat-2bf4"
+  },
+  {
+    "repo": "https://github.com/KeerthiYarashi/AI-IN-AGRI",
+    "raw_repo_url": "https://github.com/KeerthiYarashi/AI-IN-AGRI.git",
+    "readme_length": 0,
+    "commits": {
+      "exists": true,
+      "commit_count": 6,
+      "pre_cutoff_commits": [
+        {
+          "sha": "6859217217166d43d60f855af7edacc8d9414b33",
+          "commit_date": "2025-10-28T11:10:05Z",
+          "author": null
+        },
+        {
+          "sha": "69fd8503f1c0d812e52bb84a7df97df9707a4c0d",
+          "commit_date": "2025-10-28T10:59:55Z",
+          "author": null
+        },
+        {
+          "sha": "c7dca0adc499ece72217659180cb1f7723153822",
+          "commit_date": "2025-10-28T10:24:14Z",
+          "author": null
+        },
+        {
+          "sha": "4f3f9a09309bbebab6aa2c06740bfdea3360e5f5",
+          "commit_date": "2025-10-28T10:11:47Z",
+          "author": null
+        },
+        {
+          "sha": "9cb57652776aefe19238c64eca5bbe5b6a195d36",
+          "commit_date": "2025-10-28T09:53:21Z",
+          "author": null
+        },
+        {
+          "sha": "7231ac84bca974ff28629b2587c5d63f97ca1ac1",
+          "commit_date": "2025-10-28T09:12:52Z",
+          "author": null
+        }
+      ],
+      "repo_created_at": "2025-10-28T08:46:25Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": true,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "README provides basic information about the project, but lacks a clear summary and detailed usage instructions.",
+      "strengths": [
+        "Clear installation instructions",
+        "Usage instructions are present"
+      ],
+      "weaknesses": [
+        "Lack of summary",
+        "No clear usage instructions",
+        "No demo link"
+      ],
+      "suggestions": [
+        "Add a project summary",
+        "Provide more detailed usage instructions",
+        "Consider adding a demo link"
+      ]
+    },
+    "structure_evaluation": {
+      "error": {
+        "message": "Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01k60rnf6jesz9cg84qa4j3vq3` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 4630, Requested 4373. Please try again in 30.029999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+        "type": "tokens",
+        "code": "rate_limit_exceeded"
+      }
+    },
+    "repo_tree_meta": {
+      "count": 610,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/ai-agri-assistant-e208"
+  },
+  {
+    "repo": "https://github.com/Harshprogate/roomlink",
+    "raw_repo_url": "https://github.com/Harshprogate/roomlink.git",
+    "readme_length": 56,
+    "commits": {
+      "exists": true,
+      "commit_count": 3,
+      "pre_cutoff_commits": [
+        {
+          "sha": "06c92a325e40d5a95082853a675051334bef68d2",
+          "commit_date": "2025-10-28T05:07:32Z",
+          "author": "Harshprogate"
+        },
+        {
+          "sha": "59058a44827dfa2b1b0c4676602f0e385f76ceb7",
+          "commit_date": "2025-10-28T04:34:35Z",
+          "author": "Harshprogate"
+        },
+        {
+          "sha": "b8f2b169c94b92da535749f062ba7e802324b967",
+          "commit_date": "2025-10-28T04:31:20Z",
+          "author": "Harshprogate"
+        }
+      ],
+      "repo_created_at": "2025-10-28T04:31:19Z",
+      "error": null
+    },
+    "evaluation": {
+      "label": "in-between",
+      "score": 6,
+      "installation_present": false,
+      "secrets_found": false,
+      "tech_stack": [
+        "Python"
+      ],
+      "usage_instructions_present": true,
+      "demo_link": null,
+      "summary": "A basic README with some factual information, but lacking clear installation and usage instructions.",
+      "strengths": [
+        "Provides factual repository commit information",
+        "Mentions the project's purpose"
+      ],
+      "weaknesses": [
+        "Lacks clear installation instructions",
+        "No usage/run instructions are provided"
+      ],
+      "suggestions": [
+        "Add clear installation instructions",
+        "Include usage/run instructions",
+        "Consider adding a demo link or instructions on how to run the project"
+      ]
+    },
+    "structure_evaluation": {
+      "error": {
+        "message": "Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01k60rnf6jesz9cg84qa4j3vq3` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 4504, Requested 2649. Please try again in 11.53s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+        "type": "tokens",
+        "code": "rate_limit_exceeded"
+      }
+    },
+    "repo_tree_meta": {
+      "count": 2000,
+      "error": null
+    },
+    "source_project": "https://devfolio.co/projects/roomlink-6d07"
+  }
+]

@@ -141,18 +141,112 @@ async def fetch_readme_for_repo(owner: str, repo: str) -> Optional[str]:
     return None
 
 
+async def fetch_repo_tree(owner: str, repo: str, ref: str = None, recursive: bool = True, max_entries: int = 2000) -> dict:
+    """Fetch the repository tree (file/folder listing) for a repository.
+
+    Returns a dict with keys:
+      - tree: list of {path, type, size, url} entries
+      - error: None or string
+
+    Uses the GitHub Git Trees API: /repos/{owner}/{repo}/git/trees/{branch}?recursive=1
+    Falls back to listing root via contents API if the trees endpoint fails.
+    """
+    headers = {"User-Agent": "deverify-bot/1.0", "Accept": "application/vnd.github.v3+json"}
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"token {GITHUB_TOKEN}"
+
+    repo_url = f"https://api.github.com/repos/{owner}/{repo}"
+    async with httpx.AsyncClient(timeout=30.0, headers=headers) as client:
+        try:
+            # determine default branch if not provided
+            r = await client.get(repo_url)
+            if r.status_code != 200:
+                return {"tree": [], "error": f"repo lookup failed: {r.status_code}"}
+            repo_json = r.json()
+            default_branch = repo_json.get("default_branch") or "main"
+            branch = ref or default_branch
+
+            # Try git trees API
+            trees_url = f"https://api.github.com/repos/{owner}/{repo}/git/trees/{branch}"
+            params = {"recursive": 1} if recursive else {}
+            r2 = await client.get(trees_url, params=params)
+            if r2.status_code == 200:
+                j = r2.json()
+                raw_tree = j.get("tree", [])
+                out = []
+                for entry in raw_tree[:max_entries]:
+                    out.append({"path": entry.get("path"), "type": entry.get("type"), "size": entry.get("size"), "url": entry.get("url")})
+                return {"tree": out, "error": None}
+
+            # Fallback: try contents API at repo root
+            contents_url = f"https://api.github.com/repos/{owner}/{repo}/contents"
+            r3 = await client.get(contents_url)
+            if r3.status_code == 200:
+                j = r3.json()
+                out = []
+                # j may be a list of items
+                if isinstance(j, list):
+                    for item in j[:max_entries]:
+                        out.append({"path": item.get("path"), "type": item.get("type"), "size": item.get("size"), "url": item.get("url")})
+                return {"tree": out, "error": None}
+
+            return {"tree": [], "error": f"trees lookup failed: {r2.status_code if 'r2' in locals() else 'unknown'}"}
+
+        except Exception as e:
+            return {"tree": [], "error": str(e)}
+
+
 def parse_repo_from_url(url: str) -> Optional[tuple]:
     """Given any GitHub URL, try to extract (owner, repo) or return None."""
-    # Ensure URL has scheme so urlparse can get netloc
+    # Normalize common GitHub URL shapes and extract owner/repo
     try:
-        u = url if url.startswith("http") else f"https://{url}"
+        # Handle SSH style like git@github.com:owner/repo.git
+        if url.startswith('git@github.com:'):
+            try:
+                tail = url.split(':', 1)[1]
+                parts = tail.strip('/').split('/')
+                if len(parts) >= 2:
+                    owner = parts[0]
+                    repo = parts[1]
+                    repo = repo.replace('.git', '')
+                    return owner, repo
+            except Exception:
+                pass
+
+        u = url if url.startswith('http') else f'https://{url}'
         parsed = urlparse(u)
-        netloc = (parsed.netloc or "").lower()
-        if netloc in ("github.com", "www.github.com"):
-            parts = parsed.path.strip("/").split("/")
+        netloc = (parsed.netloc or '').lower()
+        if netloc in ('github.com', 'www.github.com'):
+            # path may contain /owner/repo[/tree/...][/blob/...]
+            parts = parsed.path.strip('/').split('/')
             if len(parts) >= 2:
-                return parts[0], parts[1]
+                owner = parts[0]
+                repo = parts[1]
+                # strip .git suffix if present
+                repo = repo.replace('.git', '')
+                return owner, repo
     except Exception:
         pass
 
     return None
+
+
+def canonicalize_github_url(url: str) -> Optional[str]:
+    """Return a canonical https://github.com/{owner}/{repo} URL or None.
+
+    Handles forms:
+      - https://github.com/owner/repo
+      - https://github.com/owner/repo/tree/main
+      - https://github.com/owner/repo.git
+      - git@github.com:owner/repo.git
+      - owner/repo
+    """
+    try:
+        # try to extract owner/repo using parse_repo_from_url (which strips .git)
+        parsed = parse_repo_from_url(url)
+        if not parsed:
+            return None
+        owner, repo = parsed
+        return f'https://github.com/{owner}/{repo}'
+    except Exception:
+        return None
