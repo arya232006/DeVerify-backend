@@ -13,7 +13,7 @@ llm = importlib.import_module('app.llm')
 timeline = importlib.import_module('app.timeline')
 
 
-async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_path: str = None):
+async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_path: str = None, no_save: bool = False):
     """Run discovery or full evaluation for a given hackathon URL.
 
     Args:
@@ -262,7 +262,39 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_
 
     # output results: either write to file or print to stdout
     payload = json.dumps(out, indent=2)
-    if out_path:
+    # --- Estimate token usage (simple heuristic) ---
+    try:
+        total_input_tokens = 0
+        total_output_tokens = 0
+        for item in out:
+            # estimate input tokens from README chars + repo tree size
+            readme_chars = item.get('readme_length', 0)
+            repo_paths = item.get('repo_tree_meta', {}).get('count', 0) or 0
+            # assume avg path length ~40 chars, plus prompt overhead ~500 chars
+            estimated_input_chars = int(readme_chars) + (repo_paths * 40) + 500
+            input_tokens = max(50, int(estimated_input_chars / 4))
+            # estimate output tokens (model reply) conservatively
+            output_tokens = 300
+            # allow if evaluation contains a short textual 'raw' fallback increase
+            if isinstance(item.get('evaluation'), dict) and item['evaluation'].get('raw'):
+                output_tokens += 100
+            total_input_tokens += input_tokens
+            total_output_tokens += output_tokens
+
+        total_tokens = total_input_tokens + total_output_tokens
+        # Groq Llama 3.1 8B Instant pricing (from repo README/pricing):
+        groq_input_price_per_million = 0.05
+        groq_output_price_per_million = 0.08
+        est_cost = (total_input_tokens / 1_000_000.0) * groq_input_price_per_million + (total_output_tokens / 1_000_000.0) * groq_output_price_per_million
+        usage_summary = {
+            'estimated_input_tokens': int(total_input_tokens),
+            'estimated_output_tokens': int(total_output_tokens),
+            'estimated_total_tokens': int(total_tokens),
+            'estimated_cost_usd': round(est_cost, 6)
+        }
+    except Exception as e:
+        usage_summary = {'error': f'estimation_failed: {e}'}
+    if out_path and not no_save:
         try:
             with open(out_path, 'w', encoding='utf-8') as f:
                 f.write(payload)
@@ -271,7 +303,20 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_
             print('Failed to write out file:', e)
             print(payload)
     else:
+        # Print JSON payload to stdout instead of saving
         print(payload)
+    # Print estimated token usage summary to terminal for quick accounting
+    try:
+        print('\n=== Estimated LLM token usage for this run ===')
+        if 'error' in usage_summary:
+            print('Token estimation failed:', usage_summary.get('error'))
+        else:
+            print('Estimated input tokens:', usage_summary['estimated_input_tokens'])
+            print('Estimated output tokens:', usage_summary['estimated_output_tokens'])
+            print('Estimated total tokens:', usage_summary['estimated_total_tokens'])
+            print('Estimated cost (USD, Groq rates): $', usage_summary['estimated_cost_usd'])
+    except Exception:
+        pass
 
 
 def _cli():
@@ -280,10 +325,11 @@ def _cli():
     p.add_argument('--mode', choices=('discovery', 'full'), default='full', help='Run discovery-only or full evaluation')
     p.add_argument('--max', type=int, default=20, help='Max number of project pages to process')
     p.add_argument('--out', type=str, default=None, help='Optional output file to write JSON results to')
+    p.add_argument('--no-save', action='store_true', help='Do not write results to a file; print to terminal only')
     args = p.parse_args()
     return args
 
 
 if __name__ == '__main__':
     args = _cli()
-    asyncio.run(run(args.url, mode=args.mode, limit_projects=args.max, out_path=args.out))
+    asyncio.run(run(args.url, mode=args.mode, limit_projects=args.max, out_path=args.out, no_save=args.no_save))
