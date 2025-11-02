@@ -286,11 +286,19 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_
         groq_input_price_per_million = 0.05
         groq_output_price_per_million = 0.08
         est_cost = (total_input_tokens / 1_000_000.0) * groq_input_price_per_million + (total_output_tokens / 1_000_000.0) * groq_output_price_per_million
+        # Allow USD->INR exchange rate to be overridden via env var USD_TO_INR
+        try:
+            usd_to_inr = float(os.getenv('USD_TO_INR', '83.0'))
+        except Exception:
+            usd_to_inr = 83.0
+        est_cost_inr = est_cost * usd_to_inr
         usage_summary = {
             'estimated_input_tokens': int(total_input_tokens),
             'estimated_output_tokens': int(total_output_tokens),
             'estimated_total_tokens': int(total_tokens),
-            'estimated_cost_usd': round(est_cost, 6)
+            'estimated_cost_usd': round(est_cost, 6),
+            'estimated_cost_inr': round(est_cost_inr, 2),
+            'usd_to_inr': usd_to_inr
         }
     except Exception as e:
         usage_summary = {'error': f'estimation_failed: {e}'}
@@ -314,7 +322,14 @@ async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_
             print('Estimated input tokens:', usage_summary['estimated_input_tokens'])
             print('Estimated output tokens:', usage_summary['estimated_output_tokens'])
             print('Estimated total tokens:', usage_summary['estimated_total_tokens'])
+            # Print USD and INR (INR uses USD_TO_INR env var; default 83.0)
             print('Estimated cost (USD, Groq rates): $', usage_summary['estimated_cost_usd'])
+            try:
+                # Print with Rupee symbol (₹)
+                print('Estimated cost (INR, converted): ₹', usage_summary['estimated_cost_inr'], f"(rate {usage_summary.get('usd_to_inr')}/USD)")
+            except Exception:
+                # fallback: print INR value without symbol
+                print('Estimated cost (INR, converted):', usage_summary.get('estimated_cost_inr'))
     except Exception:
         pass
 
