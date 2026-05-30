@@ -25,6 +25,9 @@ except Exception:
     groq = None
 
 
+# Enhanced evaluation metrics
+# TODO: Implement detailed scoring metrics for README and repository structures.
+
 async def evaluate_readme(readme_text: str, repo_url: str, model: Optional[str] = None, api_key: Optional[str] = None, timeout: float = 20.0, commit_facts: Optional[dict] = None) -> Dict:
     """Evaluate a README using an LLM and return a structured dict.
 
