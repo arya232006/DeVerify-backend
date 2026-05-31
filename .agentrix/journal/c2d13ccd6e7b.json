@@ -1,0 +1,27 @@
+{
+  "id": "c2d13ccd6e7b",
+  "workspace": "/data/workspaces/arya232006/DeVerify-backend",
+  "ops": [
+    {
+      "kind": "create",
+      "path": "frontend/index.html",
+      "before_blob_path": null,
+      "after_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link rel=\"sty",
+      "ts": 1780235148714
+    },
+    {
+      "kind": "create",
+      "path": "frontend/styles.css",
+      "before_blob_path": null,
+      "after_preview": "body {\n    font-family: Arial, sans-serif;\n    margin: 0;\n    padding: 0;\n    background-color: #f4f4f4;\n    color: #333;\n    scroll-behavior: smooth;\n}\n\nheader",
+      "ts": 1780235167559
+    },
+    {
+      "kind": "create",
+      "path": "frontend/scripts.js",
+      "before_blob_path": null,
+      "after_preview": "// Smooth scrolling for anchor links\nconst links = document.querySelectorAll('a[href^=\"#\"]');\n\nlinks.forEach(link => {\n    link.addEventListener('click', functi",
+      "ts": 1780235171309
+    }
+  ]
+}
