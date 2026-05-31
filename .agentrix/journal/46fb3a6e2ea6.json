@@ -1,0 +1,20 @@
+{
+  "id": "46fb3a6e2ea6",
+  "workspace": "/data/workspaces/arya232006/DeVerify-backend",
+  "ops": [
+    {
+      "kind": "create",
+      "path": "frontend/index.html",
+      "before_blob_path": null,
+      "after_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link rel=\"sty",
+      "ts": 1780235037311
+    },
+    {
+      "kind": "create",
+      "path": "frontend/styles.css",
+      "before_blob_path": null,
+      "after_preview": "body {\n    font-family: Arial, sans-serif;\n    margin: 0;\n    padding: 0;\n    background-color: #f4f4f4;\n    color: #333;\n}\n\nheader {\n    background: #007bff;\n ",
+      "ts": 1780235043213
+    }
+  ]
+}
