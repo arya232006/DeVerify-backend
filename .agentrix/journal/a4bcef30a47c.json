@@ -1,0 +1,13 @@
+{
+  "id": "a4bcef30a47c",
+  "workspace": "/data/workspaces/arya232006/DeVerify-backend",
+  "ops": [
+    {
+      "kind": "write",
+      "path": "cool.md",
+      "before_blob_path": "/data/workspaces/arya232006/DeVerify-backend/.agentrix/journal/a4bcef30a47c/blobs/cf7790134fec476e9a8708d6ade617d5-cool.md",
+      "after_preview": "coll",
+      "ts": 1781013149223
+    }
+  ]
+}
