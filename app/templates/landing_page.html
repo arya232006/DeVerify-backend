@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to DeVerify</h1>
+        <p>Your hackathon project scanner and evaluator.</p>
+    </header>
+    <main>
+        <section>
+            <h2>How it Works</h2>
+            <p>We scan hackathon project URLs, extract repository information, and evaluate them using AI.</p>
+        </section>
+        <section>
+            <h2>Get Started</h2>
+            <p>Enter your hackathon URL to begin.</p>
+            <form action="/scan" method="POST">
+                <input type="text" name="url" placeholder="Enter URL" required>
+                <button type="submit">Scan</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 DeVerify</p>
+    </footer>
+</body>
+</html>
