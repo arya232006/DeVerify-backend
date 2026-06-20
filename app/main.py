@@ -15,7 +15,7 @@ load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 MODEL = os.getenv("MODEL", "llama-3.1-8b-instant")
 
-app = FastAPI(title="Hackathon Repo Evaluator")
+app = FastAPI(title="DeVerify - Hackathon Project Evaluator")
 
 class EvaluateRequest(BaseModel):
     url: str
