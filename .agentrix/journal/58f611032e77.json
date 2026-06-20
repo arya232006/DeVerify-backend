@@ -1,0 +1,20 @@
+{
+  "id": "58f611032e77",
+  "workspace": "/data/workspaces/arya232006/DeVerify-backend",
+  "ops": [
+    {
+      "kind": "create",
+      "path": "app/landing_page.py",
+      "before_blob_path": null,
+      "after_preview": "# Landing Page Component\n\nfrom flask import Flask, render_template\n\napp = Flask(__name__)\n\n@app.route('/')\ndef landing_page():\n    return render_template('landi",
+      "ts": 1781960357464
+    },
+    {
+      "kind": "create",
+      "path": "app/templates/landing_page.html",
+      "before_blob_path": null,
+      "after_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Landing",
+      "ts": 1781960365941
+    }
+  ]
+}
