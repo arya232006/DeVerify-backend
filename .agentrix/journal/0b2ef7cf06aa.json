@@ -1,0 +1,13 @@
+{
+  "id": "0b2ef7cf06aa",
+  "workspace": "/data/workspaces/arya232006/DeVerify-backend",
+  "ops": [
+    {
+      "kind": "edit",
+      "path": "app/main.py",
+      "before_blob_path": "/data/workspaces/arya232006/DeVerify-backend/.agentrix/journal/0b2ef7cf06aa/blobs/1c8e4e4bb7f04467a30412e1a8dbf94a-main.py",
+      "after_preview": "app = FastAPI(title=\"DeVerify - Hackathon Project Evaluator\")",
+      "ts": 1781960471370
+    }
+  ]
+}
