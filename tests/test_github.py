@@ -71,7 +71,7 @@ from app.github import parse_repo_from_url, fetch_readme_for_repo
 def test_parse_repo_from_url():
     assert parse_repo_from_url("https://github.com/owner/repo") == ("owner", "repo")
     assert parse_repo_from_url("https://github.com/owner/repo/") == ("owner", "repo")
-    assert parse_repo_from_url("https://github.com/owner/repo/issues") == ("owner", "repo")
+    assert parse_repo_from_url("https://github.com/owner/repo/issues/1") == ("owner", "repo")
     assert parse_repo_from_url("https://notgithub.com/owner/repo") is None
 
 # Note: fetch_readme_for_repo hits the network; keep this test optional or for manual runs.
