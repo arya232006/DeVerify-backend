@@ -52,7 +52,7 @@ Important notes about rate limits:
 ```powershell
 $env:PYTHONPATH='.'
 $env:EVAL_API_URL='https://api.groq.com/openai/v1/chat/completions'
-$env:EVAL_API_KEY='your_key_here'
+$env:EVAL_API_KEY='<your_actual_key_here>'
 python .\scripts\debug_structure_eval.py Ananya-R2004 E-Gram-Panchayat
 ```
 

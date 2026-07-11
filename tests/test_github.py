@@ -2,7 +2,7 @@ import pytest
 import json
 import httpx
 
-from app.github import repo_has_commits_before
+from ..app.github import repo_has_commits_before
 
 
 class MockResponse:

@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlparse
 
 GITHUB_RE = re.compile(r"github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN") or '<your_default_token>'
 
 GITHUB_API = "https://api.github.com/repos/{owner}/{repo}/readme"
 RAW_BASE = "https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}"
