@@ -554,7 +554,7 @@ async def evaluate_structure(tree_listing: list, repo_url: str, model: Optional[
         use_groq = True
 
     # Minimal Groq/OpenAI-compatible call (reuse pattern from evaluate_readme)
-    async def _call_groq_simple() -> Dict | str:
+    async def _call_groq_simple(debug: bool = False) -> Dict | str:
         url = eval_api_url or "https://api.groq.ai/v1/inference"
         key = groq_key
         if not url:

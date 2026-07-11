@@ -13,7 +13,7 @@ llm = importlib.import_module('app.llm')
 timeline = importlib.import_module('app.timeline')
 
 
-async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_path: str = None, no_save: bool = False):
+async def run(start_url: str, mode: str = 'full', limit_projects: int = 20, out_path: str = None, no_save: bool = False, debug: bool = False):
     """Run discovery or full evaluation for a given hackathon URL.
 
     Args:

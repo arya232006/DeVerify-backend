@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 
 
-async def _setup_blocking(page):
+async def _setup_blocking(page, debug: bool = False):
     """Install a route handler to block images/styles/fonts/media to speed up page loads."""
     async def _handler(route):
         try:
