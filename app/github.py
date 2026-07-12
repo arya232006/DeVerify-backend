@@ -120,6 +120,7 @@ async def fetch_readme_for_repo(owner: str, repo: str) -> Optional[str]:
         try:
             r = await client.get(url)
             if r.status_code == 200:
+                assert r.json() is not None, 'Response JSON is None.'
                 j = r.json()
                 content = j.get("content")
                 encoding = j.get("encoding")
