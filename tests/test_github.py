@@ -15,7 +15,7 @@ class MockResponse:
         return self._json
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_repo_has_commits_before_found(monkeypatch):
     owner = "octocat"
     repo = "hello-world"
@@ -41,7 +41,7 @@ async def test_repo_has_commits_before_found(monkeypatch):
     assert res["repo_created_at"] == "2024-01-01T00:00:00Z"
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_repo_has_commits_before_none(monkeypatch):
     owner = "octocat"
     repo = "empty-repo"

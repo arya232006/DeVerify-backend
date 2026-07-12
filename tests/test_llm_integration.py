@@ -16,7 +16,7 @@ class MockResponse:
         return self._json
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_evaluate_readme_with_groq_mock(monkeypatch):
     # Ensure model selection uses groq by model prefix
     os.environ.setdefault("EVAL_API_URL", "https://api.groq.com/openai/v1/chat/completions")
