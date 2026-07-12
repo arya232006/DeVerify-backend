@@ -16,7 +16,7 @@ class MockResponse:
         return self._json
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_repo_not_found(monkeypatch):
     owner = "ghost"
     repo = "missing"
@@ -34,7 +34,7 @@ async def test_repo_not_found(monkeypatch):
     assert res["error"] is not None
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_rate_limited(monkeypatch):
     owner = "octocat"
     repo = "rate-limit"
@@ -56,7 +56,7 @@ async def test_rate_limited(monkeypatch):
     assert res["error"] and "429" in res["error"]
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_pagination_collects_multiple(monkeypatch):
     owner = "octocat"
     repo = "many-commits"
@@ -88,7 +88,7 @@ async def test_pagination_collects_multiple(monkeypatch):
     assert len(res["pre_cutoff_commits"]) >= 7
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_malformed_commit_entries(monkeypatch):
     owner = "octocat"
     repo = "weird"

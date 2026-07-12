@@ -6,7 +6,7 @@ from app import github as gh_mod
 import scripts.run_full_scan as runner
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_process_repo_happy_path(monkeypatch):
     repo_url = "https://github.com/owner/repo"
     cutoff = "2025-01-01T00:00:00Z"
