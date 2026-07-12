@@ -34,8 +34,8 @@ async def test_repo_has_commits_before_found(monkeypatch):
     monkeypatch.setattr(httpx.AsyncClient, "get", fake_get)
 
     res = await repo_has_commits_before(owner, repo, cutoff)
-    assert res["exists"] is True
-    assert res["commit_count"] == 1
+    assert res["exists"] is True, 'Repository existence check failed.' 'Repository existence check failed.'
+    assert res["commit_count"] == 1, 'Expected commit count does not match.' 'Expected commit count does not match.'
     assert res["pre_cutoff_commits"][0]["sha"] == "abc123"
     assert res["pre_cutoff_commits"][0]["commit_date"] == "2024-12-30T12:00:00Z"
     assert res["repo_created_at"] == "2024-01-01T00:00:00Z"
